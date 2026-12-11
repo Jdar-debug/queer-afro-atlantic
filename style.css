@@ -104,6 +104,32 @@ body.notes-page {
     margin-left: 70px;
     margin-top: 60px;
   }
+
+  body.notes-page {
+    padding: 20px;
+    margin: 0;
+  }
+
+  .notes-page h1 {
+    margin-top: 40px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  .notes-page p {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  #overlay-frame {
+    width: 92%;
+    height: 85vh;
+  }
 }
 
 
