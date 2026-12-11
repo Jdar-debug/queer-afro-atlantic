@@ -89,18 +89,19 @@ body.notes-page {
 @media (max-width: 768px) {
   .heading-row {
     flex-direction: column;
-    gap: 16px;
+    gap: 6px;
     padding: 0 20px;
   }
 
   h1 {
     margin-left: 0;
     margin-right: 0;
+    margin-bottom: 0
     font-size: 32px;
   }
 
   .homes-deets {
-    margin-left: 20px;
+    margin-left: 70px;
     margin-top: 60px;
   }
 }
