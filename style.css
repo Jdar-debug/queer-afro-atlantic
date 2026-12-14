@@ -146,12 +146,12 @@ body.notes-page {
   }
 
   .sonia-deets {
-    margin-left: 40px;
+    margin: 20px 0 24px 40px;
     width: auto;
     max-width: 30%;
   }
   .homes-deets {
-    margin-left: 70px;
+    margin: 0 0 20px 70px;
     width: auto;
     max-width: 20%;
   }
