@@ -13,6 +13,10 @@ main {
   flex: 1;
 }
 
+footer {
+  padding: 20px 40px;
+}
+
 .overlay {
   display: none;
   position: fixed;
@@ -76,7 +80,7 @@ body.notes-page {
 .heading-row {
   display: flex;
   align-items: baseline;
-  gap: 17rem;
+  gap: 25rem;
 }
 
 .homes-deets {
