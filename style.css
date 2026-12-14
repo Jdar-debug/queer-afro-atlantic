@@ -83,6 +83,24 @@ body.notes-page {
   gap: 25rem;
 }
 
+.sonia-deets {
+  display: table;
+  margin-left: 800px;
+  margin-top: 100px;
+  max-width: 100px;
+}
+
+.sonia-deets img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sonia-deets figcaption {
+  text-align: left;
+  margin-top: 8px;
+}
+
 .homes-deets {
   display: table;
   margin-left: 400px;
