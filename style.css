@@ -18,7 +18,7 @@ footer {
   padding: 15px 5px 0px 5px; 
   margin: 0;
   color: #4A5D23;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .overlay {
@@ -118,9 +118,9 @@ body.notes-page {
   display: block;
 }
 
-.homes-deets figcaption {
-  text-align: left;
-  margin-top: 0;
+.homes-deets figcaption p {
+  margin: 0;        
+  line-height: 0.8;
 }
 
 @media (max-width: 768px) {
