@@ -100,7 +100,7 @@ body.notes-page {
 
 .sonia-deets figcaption {
   text-align: left;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .homes-deets {
@@ -118,7 +118,7 @@ body.notes-page {
 
 .homes-deets figcaption {
   text-align: left;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 @media (max-width: 768px) {
