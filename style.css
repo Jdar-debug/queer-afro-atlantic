@@ -133,11 +133,15 @@ body.notes-page {
     font-size: 32px;
   }
 
-  .sonia-deets,
-  .homes-deets {
-    margin: 40px 20px 0 20px;
+  .sonia-deets {
+    margin-left: 40px;
     width: auto;
-    max-width: 100%;
+    max-width: 60%;
+  }
+  .homes-deets {
+    margin-left: 70px;
+    width: auto;
+    max-width: 40%;
   }
 
   body.notes-page {
