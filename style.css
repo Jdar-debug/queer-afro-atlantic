@@ -100,9 +100,9 @@ body.notes-page {
   display: block;
 }
 
-.sonia-deets figcaption {
-  text-align: left;
-  margin-top: 0;
+.sonia-deets figcaption p {
+  margin: 0;        
+  line-height: 0.8;
 }
 
 .homes-deets {
