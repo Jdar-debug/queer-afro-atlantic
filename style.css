@@ -16,6 +16,7 @@ main {
 
 footer {
   padding: 15px 5px 0px 5px; 
+  text-align: justify;
   margin: 0;
   color: #2C3715;
   font-weight: 600;
