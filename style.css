@@ -73,11 +73,11 @@ span {
 
 body.notes-page {
     background-color: #f6f6f6;
-    padding: 40px 100px;
+    padding: 20px 100px;
 }
 
 .notes-page h1 {
-    margin: 0 0 24px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
+  margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
   font-family: "Times New Roman", Times, serif !important;
   font-weight: normal;
   font-size: 20px;
@@ -86,7 +86,6 @@ body.notes-page {
 .notes-row {
   display: flex;
   gap: 40px;             /* Space between the two columns */
-  max-width: 720px;      /* Keeps both columns tight like mobile */
 }
 
 .notes-row p {
@@ -145,14 +144,14 @@ body.notes-page {
     padding: 0 20px;
   }
 
-  h1 {
+  .heading-row h1 {
     margin-left: 0;
     margin-right: 0;
     margin-bottom: 0;
     font-size: 32px;
   }
 
-  footer {
+  .heading-row footer {
     padding: 15px 5px 0px 5px; 
     margin: 0;
     width: 100%;
@@ -160,7 +159,7 @@ body.notes-page {
     box-sizing: border-box;
   }
 
-  footer p {
+  .heading-row footer p {
     margin: 0; 
   }
 
@@ -176,8 +175,7 @@ body.notes-page {
   }
 
   body.notes-page {
-    padding: 20px;
-    margin: 0;
+    padding: 16px;
   }
 
   .notes-page h1 {
@@ -188,12 +186,14 @@ body.notes-page {
     font-size: 20px;
   }
 
-  .notes-page p {
-    margin-left: 0;
-    margin-right: 0;
-    max-width: 100%;
-    font-size: 16px;
-    line-height: 1.5;
+  .notes-row {
+    gap: 14px;                /* Tighter gap between columns gives lines more width */
+  }
+
+  .notes-row p {
+    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
+    line-height: 1.25;        /* Tighter vertical spacing between lines */
+    margin: 0;
   }
 
   #overlay-frame {
