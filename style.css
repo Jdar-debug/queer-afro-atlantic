@@ -186,6 +186,12 @@ body.notes-page {
     font-size: 20px;
   }
 
+  .notes-page p {
+    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
+    line-height: 1.25;        /* Tighter vertical spacing between lines */
+    margin: 0;
+  }
+
   .notes-row {
     gap: 14px;                /* Tighter gap between columns gives lines more width */
   }
