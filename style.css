@@ -182,14 +182,13 @@ body.notes-page {
     margin-top: 40px;
     margin-left: 0;
     margin-right: 0;
-    margin-bottom: 16px;
+    margin-bottom: 32px;
     font-size: 20px;
   }
 
   .notes-page p {
     font-size: 12px;          /* Small enough to fit ~28 lines on screen */
     line-height: 1.25;        /* Tighter vertical spacing between lines */
-    margin: 0;
   }
 
   .notes-row {
@@ -198,7 +197,7 @@ body.notes-page {
 
   .notes-row p {
     font-size: 12px;          /* Small enough to fit ~28 lines on screen */
-    line-height: 1.25;        /* Tighter vertical spacing between lines */
+    line-height: 1.2;        /* Tighter vertical spacing between lines */
     margin: 0;
   }
 
