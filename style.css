@@ -73,28 +73,27 @@ span {
 
 body.notes-page {
     background-color: #f6f6f6;
+    padding: 40px 100px;
 }
 
 .notes-page h1 {
-    margin-top: 20px;
-    margin-bottom: 20px
-    font-family: "Times New Roman", Times, serif;
-    font-weight: normal;
-    font-size: 20px;
-}
-
-.notes-page p {
-  max-width: 340px;
-  line-height: 1.5;
+    margin: 0 0 24px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: normal;
+  font-size: 20px;
 }
 
 .notes-row {
   display: flex;
-  gap: 20px;
+  gap: 40px;             /* Space between the two columns */
+  max-width: 720px;      /* Keeps both columns tight like mobile */
 }
 
 .notes-row p {
   flex: 1;
+  margin-top: 0;
+  line-height: 1.5;
+  font-size: 16px;
 }
 
 .heading-row {
