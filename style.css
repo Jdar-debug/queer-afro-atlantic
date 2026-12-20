@@ -82,6 +82,15 @@ body.notes-page {
     font-size: 20px;
 }
 
+.notes-row {
+  display: flex;
+  gap: 20px;
+}
+
+.notes-row p {
+  flex: 1;
+}
+
 .heading-row {
   display: flex;
   align-items: baseline;
