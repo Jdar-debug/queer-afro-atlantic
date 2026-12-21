@@ -179,8 +179,9 @@ body.notes-page {
     display: flex;
     box-sizing: border-box;    /* Ensures padding stays inside the 100% screen width */
     width: 100%;
-    padding-left: 15px;      /* Exact space between left wall and Image 1 on mobile */
-    padding-right: 15px;  
+    padding-left: 25px;      /* Exact space between left wall and Image 1 on mobile */
+    padding-right: 15px;
+    padding-top: 35px;  
   }
 
   /* Overrides your custom desktop widths and margins so all 3 fit on one line */
