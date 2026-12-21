@@ -114,6 +114,7 @@ body.notes-page {
 
 .image-row1 .mahlet { 
   width: 115px; 
+  margin-left:200px;
   margin-right: 40px;      /* Space between Image 1 and Image 2 */
   margin-top: 20px;
 }
@@ -173,6 +174,28 @@ body.notes-page {
   .heading-row footer p {
     margin: 0; 
   }
+
+  .image-row1 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;                 /* Replaces large custom gaps with a tight mobile gap */
+    padding: 0 10px;           /* Keeps images from touching the very edge of the screen */
+  }
+
+  /* Overrides your custom desktop widths and margins so all 3 fit on one line */
+  .image-row1 .mahlet,
+  .image-row1 .sonia,
+  .image-row1 .homes {
+    flex: 1;                   /* Splits the screen width equally among all 3 images */
+    width: auto;               /* Cancels out the fixed pixel widths (150px, 200px, etc.) */
+    margin-right: 0;           /* Cancels out large desktop horizontal margins */
+    margin-left: 0;
+  }
+
+  /* Optional: Shrinks caption text slightly so long titles fit cleanly */
+  .image-row1 figcaption {
+    font-size: 11px;
+    line-height: 1.3;
 
   .sonia-deets {
     margin: 70px 0 24px 70px;
