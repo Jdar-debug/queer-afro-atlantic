@@ -103,7 +103,6 @@ body.notes-page {
 
 .image-row1 {
   display: flex;
-  justify-content: center; /* Aligns group: 'flex-start', 'center', or 'flex-end' */
 }
 
 .image-row1 img {
@@ -144,23 +143,6 @@ body.notes-page {
   line-height: 0.8;
 }
 
-.homes-deets {
-  display: table;
-  margin-left: 400px;
-  margin-top: 150px;
-  max-width: 125px;
-}
-
-.homes-deets img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.homes-deets figcaption p {
-  margin: 0;        
-  line-height: 0.8;
-}
 
 @media (max-width: 768px) {
   .heading-row {
@@ -190,11 +172,6 @@ body.notes-page {
 
   .sonia-deets {
     margin: 70px 0 24px 70px;
-    width: auto;
-    max-width: 30%;
-  }
-  .homes-deets {
-    margin: 0 0 20px 100px;
     width: auto;
     max-width: 30%;
   }
