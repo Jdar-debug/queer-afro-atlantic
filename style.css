@@ -210,7 +210,7 @@ body.notes-page {
 
   /* Optional: Shrinks caption text slightly so long titles fit cleanly */
   .image-row1 figcaption {
-    font-size: 11px;
+    font-size: 9.5px;
     line-height: 1;
   }
 
