@@ -102,8 +102,14 @@ body.notes-page {
 }
 
 .image-row1 {
-  display: flex;
+  display: table;
   justify-content: center; /* Aligns group: 'flex-start', 'center', or 'flex-end' */
+}
+
+.image-row1 img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .image-row1 .mahlet { 
@@ -118,19 +124,6 @@ body.notes-page {
 
 .image-row1 .homes { 
   width: 125px;            /* No margin-right needed on the last image */
-}
-
-.image-row1 a {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-
-.image-row1 img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: opacity 0.2s ease;
 }
 
 .sonia-deets {
