@@ -179,9 +179,9 @@ body.notes-page {
     display: flex;
     box-sizing: border-box;    /* Ensures padding stays inside the 100% screen width */
     width: 100%;
-    padding-left: 25px;      /* Exact space between left wall and Image 1 on mobile */
+    padding-left: 45px;      /* Exact space between left wall and Image 1 on mobile */
     padding-right: 15px;
-    padding-top: 35px;  
+    padding-top: 55px;  
   }
 
   /* Overrides your custom desktop widths and margins so all 3 fit on one line */
@@ -195,12 +195,12 @@ body.notes-page {
   /* Widths + margins must add up to 100% (28 + 4 + 38 + 2 + 28 = 100%) */
   .image-row1 .mahlet { 
     width: 26%; 
-    margin-right: 12%;          /* Larger gap between Image 1 and Image 2 */
+    margin-right: 28%;          /* Larger gap between Image 1 and Image 2 */
   }
 
   .image-row1 .sonia { 
-    width: 36%; 
-    margin-right: 7%;          /* Smaller gap between Image 2 and Image 3 */
+    width: 22%; 
+    margin-right: 5%;          /* Smaller gap between Image 2 and Image 3 */
   }
 
   .image-row1 .homes { 
