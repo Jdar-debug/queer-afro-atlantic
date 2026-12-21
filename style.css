@@ -102,7 +102,7 @@ body.notes-page {
 }
 
 .image-row1 {
-  display: table;
+  display: flex;
   justify-content: center; /* Aligns group: 'flex-start', 'center', or 'flex-end' */
 }
 
