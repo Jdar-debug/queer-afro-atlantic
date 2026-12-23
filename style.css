@@ -111,13 +111,32 @@ body.notes-page {
   font-size: 20px;
 }
 
-.notes-row {
-  display: flex;
-  gap: 40px;             /* Space between the two columns */
+.notes-page p {
+  margin-top: 0;
+  line-height: 1.2;
+  font-size: 16px;
 }
 
-.notes-row p {
-  flex: 1;
+.notesrow-layout {
+  display: flex;
+  align-items: center; /* Centers the circle vertically between the columns */
+  gap: 40px;           /* Adds space around the circle */
+}
+
+.notesrowcolumn {
+  flex: 1;             /* Makes both text columns equal width */
+}
+
+.notesblack-circle {
+  width: 60px;         /* Adjust size as needed */
+  height: 60px;        /* Must match width for a perfect circle */
+  background-color: #000000;
+  border-radius: 50%;  /* Turns the square div into a circle */
+  flex-shrink: 0;      /* Prevents the circle from squishing into an oval */
+}
+
+
+.notesrowcolumn p {
   margin-top: 0;
   line-height: 1.2;
   font-size: 16px;
@@ -271,19 +290,23 @@ body.notes-page {
     font-size: 20px;
   }
 
+  .notesrow-layout {
+    flex-direction: column;
+    gap: 14px;                /* Tighter gap between rows gives lines more width */
+  }
+
+  .notesblack-circle {
+    display: none;          /* Completely hides the circle on mobile */
+  }
+
   .notes-page p {
-    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
-    line-height: 1.25;        /* Tighter vertical spacing between lines */
-  }
-
-  .notes-row {
-    gap: 14px;                /* Tighter gap between columns gives lines more width */
-  }
-
-  .notes-row p {
     font-size: 12px;          /* Small enough to fit ~28 lines on screen */
     line-height: 1.2;        /* Tighter vertical spacing between lines */
     margin: 0;
+  }
+
+  .notesrowcolumn {
+    gap: 14px;                /* Tighter gap between columns gives lines more width */
   }
 
   #overlay-frame {
