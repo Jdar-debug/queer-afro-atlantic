@@ -1,5 +1,5 @@
 body {
-    background-color: #f1efee;
+    background-color: #eae2de;
 }
 
 body {
@@ -19,7 +19,7 @@ footer {
   text-align: justify;
   margin: 0;
   color: #221a0d;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .overlay {
@@ -81,14 +81,14 @@ a.popup-link figcaption {
   grid-column: 2;
   grid-row: 2;
   margin-top: 0; /* Adjust to 0px for zero gap, or 2px–3px so letters don't touch the border */
-  line-height: 1.2; /* Tightens the space between the two lines of text */
+  line-height: 0.8; /* Tightens the space between the two lines of text */
 }
 
 h1 {
     margin-top: 40px;
     margin-left: 100px;
     font-family: "Lucida Handwriting", cursive;
-    font-size: 90px;
+    font-size: 65px;
     font-weight: 800;
     color: #221a0d;
     text-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
@@ -209,7 +209,7 @@ body.notes-page {
 
   .left-caption {
     font-size: 9.5px;  /* Slightly smaller text so it fits next to shorter mobile images */
-    line-height: 1;
+    line-height: 1.2;
   }
 
   .image-row1 {
@@ -250,7 +250,7 @@ body.notes-page {
     gap: 0;                     /* Removes extra space between caption and image */
     margin-top: 0;              /* Removes extra space above caption */
     font-size: 9.5px;
-    line-height: 1;
+    line-height: 0.8;
   }
 
   .sonia-deets {
