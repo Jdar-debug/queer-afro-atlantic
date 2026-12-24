@@ -291,7 +291,7 @@ body.notes-page {
   }
 
   .notesrow-layout {
-    flex-direction: column;
+    flex-direction: row;
     gap: 14px;                /* Tighter gap between rows gives lines more width */
   }
 
