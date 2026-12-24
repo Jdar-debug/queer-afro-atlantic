@@ -128,11 +128,10 @@ body.notes-page {
 }
 
 .notesblack-circle {
-  width: 60px;         /* Adjust size as needed */
-  height: 60px;        /* Must match width for a perfect circle */
-  background-color: #000000;
-  border-radius: 50%;  /* Turns the square div into a circle */
-  flex-shrink: 0;      /* Prevents the circle from squishing into an oval */
+  width: 60px;          /* Match your current circle width */
+  height: auto;         /* Match your current circle height */
+  flex-shrink: 0;       /* Keeps the image from squishing between the text columns */
+  display: block;
 }
 
 
