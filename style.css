@@ -140,6 +140,7 @@ body.notes-page {
   margin-top: 0;
   line-height: 1.2;
   font-size: 16px;
+  text-align: justify;
 }
 
 .heading-row {
@@ -302,11 +303,12 @@ body.notes-page {
   .notes-page p {
     font-size: 12px;          /* Small enough to fit ~28 lines on screen */
     line-height: 1.2;        /* Tighter vertical spacing between lines */
-    margin: 0;
+    text-align: justify;
   }
 
   .notesrowcolumn {
     gap: 14px;                /* Tighter gap between columns gives lines more width */
+    margin: 0;
   }
 
   #overlay-frame {
