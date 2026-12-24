@@ -128,7 +128,7 @@ body.notes-page {
 }
 
 .notesblack-circle {
-  width: 100px;          /* Match your current circle width */
+  width: 120px;          /* Match your current circle width */
   height: auto;         /* Match your current circle height */
   flex-shrink: 0;       /* Keeps the image from squishing between the text columns */
   display: block;
