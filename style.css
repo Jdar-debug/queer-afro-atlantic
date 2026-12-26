@@ -188,9 +188,7 @@ body.homes-page {
   width: 100%;
   height: auto;
   display: block;
-  max-width: 250px;        /* Optional: limits the maximum width of the image */
   margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
-  display: block;
 }
 
 #gallery-img {
@@ -203,6 +201,19 @@ body.homes-page {
 .gallery-box {
   position: relative;      /* Keeps the arrow button anchored inside this column */
   width: 100%;
+}
+
+.next-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;               /* Makes the entire right half of the photo clickable (or use 45px) */
+  height: 100%;
+  background: transparent;  /* Completely see-through */
+  border: none;             /* Removes default browser button border */
+  color: transparent;       /* Hides the arrow text/symbol */
+  outline: none;            /* Removes click outline */
+  cursor: pointer;          /* Keeps the hand pointer on hover so users know it's clickable */
 }
 
 /* main page styles */
