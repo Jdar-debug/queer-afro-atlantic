@@ -27,8 +27,8 @@ document.addEventListener('keydown', (e) => {
 });
 
 const images = [
-  "screeningimage1.jpg",
-  "screeningimage2.jpg",
+  "works/homes/screeningimage1.jpg",
+  "works/homes/screeningimage2.jpg",
 ];
 
 let currentIndex = 0;

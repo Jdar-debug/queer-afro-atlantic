@@ -167,7 +167,7 @@ body.homes-page {
 /* homesrowcolumn styles */
 .three-col-layout {
   display: flex;
-  gap: 5px;               /* Space between columns (use 0 if you want them touching) */
+  gap: 0;               /* Space between columns (use 0 if you want them touching) */
   align-items: center; /* Aligns tops of the left image, text, and right gallery */
   margin-top: 20px;
 }
@@ -409,9 +409,27 @@ body.homes-page {
   }
 
   .three-col-layout {
-    flex-direction: column;
+    flex-direction: row; /* Keeps items flowing horizontally instead of stacking all 3 */
+    flex-wrap: wrap;     /* Allows the 3rd column (gallery) to drop down to a new line */
+    gap: 0;
   }
 
+  /* Columns 1 & 2 (Left Image + Middle Paragraph): Share the top row 50/50 */
+  .column:nth-child(1),
+  .column:nth-child(2) {
+    flex: 1 1 calc(50% - 8px); /* Splits the row evenly while accounting for the 16px gap */
+  }
+
+  /* Column 3 (Gallery): Drops below and takes up 100% full width */
+  .column:nth-child(3) {
+    flex: 1 1 100%;
+  }
+
+  /* Optional: Adjust gallery height so it looks good on smaller phone screens */
+  #gallery-img {
+    height: 300px;
+  }
+}
 
   #overlay-frame {
     width: 92%;
