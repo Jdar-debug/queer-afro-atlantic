@@ -435,7 +435,7 @@ body.homes-page {
   .column:nth-child(1) img,
   .column:nth-child(2) p {
     margin: 0;
-    padding: 0;
+    padding: 8px;
     width: 100%;
   }
 
