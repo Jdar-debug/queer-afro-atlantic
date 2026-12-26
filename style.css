@@ -99,6 +99,7 @@ span {
     color: #221a0d;
 }
 
+/* Notes Page Styles */
 body.notes-page {
     background-color: #f6f6f6;
     padding: 20px 100px;
@@ -134,7 +135,6 @@ body.notes-page {
   display: block;
 }
 
-
 .notesrowcolumn p {
   margin-top: 0;
   line-height: 1.2;
@@ -142,6 +142,7 @@ body.notes-page {
   text-align: justify;
 }
 
+/* Homes Page Styles */
 body.homes-page {
     background-color: #f6f6f6;
     padding: 20px 100px;
@@ -151,7 +152,7 @@ body.homes-page {
   margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
   font-weight: normal;
-  font-size: 40px;
+  font-size: 80px;
   opacity: 0.85;
   text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.4);
 }
@@ -163,25 +164,57 @@ body.homes-page {
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
 }
 
-.homesrow-layout {
+/* homesrowcolumn styles */
+.three-col-layout {
   display: flex;
-  align-items: center; /* Centers the circle vertically between the columns */
-  gap: 0;           /* Adds space around the circle */
-  margin-top: 2px;
+  gap: 5px;               /* Space between columns (use 0 if you want them touching) */
+  align-items: center; /* Aligns tops of the left image, text, and right gallery */
+  margin-top: 20px;
 }
 
-.homesrow-layout figure,
-.homesrow-layout p {
+.column {
+  flex: 1;                 /* Gives all 3 columns equal width */
+  min-width: 0;            /* Prevents images from stretching outside their column */
+}
+
+/* Remove default browser margin on the middle paragraph */
+.column p {
   margin: 0;
 }
 
-.homes-image {
-  width: 300px;
-  max-width: 100%;
+/* Images (Left Image & Gallery Image) */
+.col-image {
+  width: 100%;
   height: auto;
-  display: flex;
+  display: block;          /* Eliminates tiny gap underneath images */
 }
 
+/* Right-Column Gallery Wrapper */
+.gallery-box {
+  position: relative;      /* Keeps the arrow button anchored inside this column */
+  width: 100%;
+}
+
+/* Clickable Right-Edge Button */
+.next-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;            /* Clickable along the entire right edge */
+  width: 45px;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.next-arrow:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* main page styles */
 .heading-row {
   display: flex;
   align-items: baseline;
@@ -368,34 +401,16 @@ body.homes-page {
     text-align: justify;
   }
 
-  .homesrow-layout {
-    display: flex;
-    align-items: center; /* Centers the circle vertically between the columns */
-    flex-direction: row;
-    gap: 0;                /* Tighter gap between rows gives lines more width */
+  .three-col-layout {
+    flex-direction: column;
   }
 
-  .homesrowcolumn {
-    flex: 1;             /* Makes both text columns equal width */
-    gap: 0;                /* Tighter gap between columns gives lines more width */
-    margin: 0;
-  }
-
-  .homesrowcolumn figure,
-  .homesrowcolumn p {
-    margin: 0; /* Removes the default 40px <figure> margin that causes gaps */
-  }
-
-  .homes-image {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-  }
 
   #overlay-frame {
     width: 92%;
     height: 85vh;
   }
+
 }
 
 

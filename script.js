@@ -25,3 +25,17 @@ document.addEventListener('keydown', (e) => {
     closeOverlay();
   }
 });
+
+const images = [
+  "works/homes/screeningimage1.jpg",
+  "works/homes/screeningimage2.jpg",
+];
+
+let currentIndex = 0;
+const galleryImg = document.getElementById("gallery-img");
+const nextBtn = document.getElementById("next-btn");
+
+nextBtn.addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % images.length;
+  galleryImg.src = images[currentIndex];
+});
