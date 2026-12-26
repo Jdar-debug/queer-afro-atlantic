@@ -404,26 +404,39 @@ body.homes-page {
   }
 
   .three-col-layout {
+    display: flex;
     flex-direction: row; /* Keeps items flowing horizontally instead of stacking all 3 */
     flex-wrap: wrap;     /* Allows the 3rd column (gallery) to drop down to a new line */
     gap: 0; 
   }
 
+  figure {
+    margin: 0;
+  }
+
  .column:nth-child(1) {
   flex: 1 1 calc(65%);
-  margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
-  margin-left: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /* Column 2 (Paragraph): Smaller share (40%) */
 .column:nth-child(2) {
   flex: 1 1 calc(35%);
-  margin-left: 0;      /* Optional: adds space between the left image and the middle paragraph */
+  margin: 0;
+  padding: 0;
 }
 
   /* Column 3 (Gallery): Drops below and takes up 100% full width */
   .column:nth-child(3) {
     flex: 1 1 100%;
+  }
+
+  .column:nth-child(1) img,
+  .column:nth-child(2) p {
+    margin: 0;
+    padding: 0;
+    width: 100%;
   }
 
   .homes-image {
