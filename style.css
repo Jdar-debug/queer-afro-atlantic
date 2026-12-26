@@ -415,14 +415,14 @@ body.homes-page {
   }
 
  .column:nth-child(1) {
-  flex: 1 1 calc(65% - 5px); /* Takes up 65% of the row width minus the gap */
+  flex: 1 1 calc(40% - 5px); /* Takes up 65% of the row width minus the gap */
   margin: 0;
   padding: 0;
 }
 
 /* Column 2 (Paragraph): Smaller share (40%) */
 .column:nth-child(2) {
-  flex: 1 1 calc(35% - 5px); /* Takes up 35% of the row width minus the gap */
+  flex: 1 1 calc(60% - 5px); /* Takes up 35% of the row width minus the gap */
   margin: 0;
   padding: 0;
 }
