@@ -166,7 +166,7 @@ body.homes-page {
 .homesrow-layout {
   display: flex;
   align-items: center; /* Centers the circle vertically between the columns */
-  gap: 40px;           /* Adds space around the circle */
+  gap: 5px;           /* Adds space around the circle */
 }
 
 .homesrowcolumn {
@@ -337,6 +337,34 @@ body.homes-page {
   }
 
   .notesrowcolumn {
+    gap: 14px;                /* Tighter gap between columns gives lines more width */
+    margin: 0;
+  }
+
+  .body.homes-page {
+    padding: 16px;
+  }
+
+  .homes-page h1 {
+    margin-top: 40px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    font-size: 20px;
+  }
+
+  .homes-page p {
+    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
+    line-height: 1.2;        /* Tighter vertical spacing between lines */
+    text-align: justify;
+  }
+
+  .homesrow-layout {
+    flex-direction: row;
+    gap: 14px;                /* Tighter gap between rows gives lines more width */
+  }
+
+  .homesrowcolumn {
     gap: 14px;                /* Tighter gap between columns gives lines more width */
     margin: 0;
   }
