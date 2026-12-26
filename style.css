@@ -169,7 +169,7 @@ body.homes-page {
   display: flex;
   gap: 0;               /* Space between columns (use 0 if you want them touching) */
   align-items: center; /* Aligns tops of the left image, text, and right gallery */
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .column {
@@ -180,6 +180,7 @@ body.homes-page {
 /* Remove default browser margin on the middle paragraph */
 .column p {
   margin: 0;
+  margin-left: 0; /* Optional: adds space between the left image and the middle paragraph */
 }
 
 /* Images (Left Image & Gallery Image) */
@@ -419,6 +420,7 @@ body.homes-page {
   .column:nth-child(1),
   .column:nth-child(2) {
     flex: 1 1 calc(50% - 8px); /* Splits the row evenly while accounting for the 16px gap */
+    gap: 0;                     /* Removes extra space between the two columns */
   }
 
   /* Column 3 (Gallery): Drops below and takes up 100% full width */
@@ -429,7 +431,7 @@ body.homes-page {
   .homes-image {
     width: 100%;
     height: auto;
-    max-width: 250px;        /* Optional: limits the maximum width of the image */
+    max-width: 500px;        /* Optional: limits the maximum width of the image */
     margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
   }
 
