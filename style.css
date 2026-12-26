@@ -170,8 +170,14 @@ body.homes-page {
   margin-top: 2px;
 }
 
+.homesrow-layout figure,
+.homesrow-layout p {
+  margin: 0;
+}
+
 .homes-image {
-  width: 120%;
+  width: 300px;
+  max-width: 100%;
   height: auto;
   display: flex;
 }
@@ -363,18 +369,27 @@ body.homes-page {
   }
 
   .homesrow-layout {
+    display: flex;
+    align-items: center; /* Centers the circle vertically between the columns */
     flex-direction: row;
     gap: 0;                /* Tighter gap between rows gives lines more width */
   }
 
   .homesrowcolumn {
+    flex: 1;             /* Makes both text columns equal width */
     gap: 0;                /* Tighter gap between columns gives lines more width */
     margin: 0;
   }
 
+  .homesrowcolumn figure,
+  .homesrowcolumn p {
+    margin: 0; /* Removes the default 40px <figure> margin that causes gaps */
+  }
+
   .homes-image {
-    width: auto;
-    max-width: 50%;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
   }
 
   #overlay-frame {
