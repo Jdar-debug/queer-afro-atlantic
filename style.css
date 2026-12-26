@@ -151,7 +151,7 @@ body.homes-page {
   margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
   font-weight: normal;
-  font-size: 20px;
+  font-size: 40px;
   opacity: 0.85;
   text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.4);
 }
@@ -166,11 +166,8 @@ body.homes-page {
 .homesrow-layout {
   display: flex;
   align-items: center; /* Centers the circle vertically between the columns */
-  gap: 5px;           /* Adds space around the circle */
-}
-
-.homesrowcolumn {
-  flex: 1;             /* Makes both text columns equal width */
+  gap: 0;           /* Adds space around the circle */
+  margin-top: 10px;
 }
 
 .heading-row {
@@ -350,22 +347,22 @@ body.homes-page {
     margin-left: 0;
     margin-right: 0;
     margin-bottom: 0;
-    font-size: 20px;
+    font-size: 40px;
   }
 
   .homes-page p {
-    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
+    font-size: 30px;          /* Small enough to fit ~28 lines on screen */
     line-height: 1.2;        /* Tighter vertical spacing between lines */
     text-align: justify;
   }
 
   .homesrow-layout {
     flex-direction: row;
-    gap: 14px;                /* Tighter gap between rows gives lines more width */
+    gap: 0;                /* Tighter gap between rows gives lines more width */
   }
 
   .homesrowcolumn {
-    gap: 14px;                /* Tighter gap between columns gives lines more width */
+    gap: 0;                /* Tighter gap between columns gives lines more width */
     margin: 0;
   }
 
