@@ -188,6 +188,7 @@ body.homes-page {
   height: auto;
   display: block;
   max-width: 250px;        /* Optional: limits the maximum width of the image */
+  margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
 }
 
 #gallery-img {
@@ -390,7 +391,7 @@ body.homes-page {
     margin: 0;
   }
 
-  .body.homes-page {
+  body.homes-page {
     padding: 16px;
   }
 
@@ -425,11 +426,18 @@ body.homes-page {
     flex: 1 1 100%;
   }
 
+  .homes-image {
+    width: 100%;
+    height: auto;
+    max-width: 250px;        /* Optional: limits the maximum width of the image */
+    margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
+  }
+
   /* Optional: Adjust gallery height so it looks good on smaller phone screens */
   #gallery-img {
     height: 300px;
   }
-}
+
 
   #overlay-frame {
     width: 92%;
