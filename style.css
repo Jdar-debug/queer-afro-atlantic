@@ -190,6 +190,7 @@ body.homes-page {
   display: block;
   max-width: 250px;        /* Optional: limits the maximum width of the image */
   margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
+  display: block;
 }
 
 #gallery-img {
@@ -202,25 +203,6 @@ body.homes-page {
 .gallery-box {
   position: relative;      /* Keeps the arrow button anchored inside this column */
   width: 100%;
-}
-
-/* Clickable Right-Edge Button */
-.next-arrow {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;            /* Clickable along the entire right edge */
-  width: 45px;
-  background: rgba(0, 0, 0, 0.35);
-  color: white;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.next-arrow:hover {
-  background: rgba(0, 0, 0, 0.65);
 }
 
 /* main page styles */
@@ -416,12 +398,14 @@ body.homes-page {
     gap: 0;
   }
 
-  /* Columns 1 & 2 (Left Image + Middle Paragraph): Share the top row 50/50 */
-  .column:nth-child(1),
-  .column:nth-child(2) {
-    flex: 1 1 calc(50% - 8px); /* Splits the row evenly while accounting for the 16px gap */
-    gap: 0;                     /* Removes extra space between the two columns */
-  }
+ .column:nth-child(1) {
+  flex: 1 1 calc(60%);
+}
+
+/* Column 2 (Paragraph): Smaller share (40%) */
+.column:nth-child(2) {
+  flex: 1 1 calc(40%);
+}
 
   /* Column 3 (Gallery): Drops below and takes up 100% full width */
   .column:nth-child(3) {

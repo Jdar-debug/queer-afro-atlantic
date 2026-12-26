@@ -41,8 +41,20 @@ if (galleryImg && nextBtn) {
 
   let currentIndex = 0;
 
-  nextBtn.addEventListener("click", () => {
+  function showNextImage() {
     currentIndex = (currentIndex + 1) % images.length;
     galleryImg.src = images[currentIndex];
-  });
+  }
+
+  // Automatically change image every 3 seconds (3000ms)
+  let slideInterval = setInterval(showNextImage, 3000);
+
+  // Optional: Keep the manual click button working and reset the timer on click
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      showNextImage();
+      clearInterval(slideInterval);
+      slideInterval = setInterval(showNextImage, 3000);
+    });
+  }
 }
