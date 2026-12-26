@@ -194,7 +194,6 @@ body.homes-page {
 #gallery-img {
   width: 100%;
   height: 400px;       /* Adjust this pixel value to match your desired height */
-  object-fit: cover;   /* Fills the box cleanly without stretching or squishing */
 }
 
 /* Right-Column Gallery Wrapper */
@@ -426,13 +425,12 @@ body.homes-page {
   .homes-image {
     width: 100%;
     height: auto;
-    max-width: 500px;        /* Optional: limits the maximum width of the image */
     margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
   }
 
   /* Optional: Adjust gallery height so it looks good on smaller phone screens */
   #gallery-img {
-    height: 300px;
+    height: auto;
   }
 
 
