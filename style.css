@@ -142,6 +142,37 @@ body.notes-page {
   text-align: justify;
 }
 
+body.homes-page {
+    background-color: #f6f6f6;
+    padding: 20px 100px;
+}
+
+.homes-page h1 {
+  margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
+  font-family: "Special Elite", 'Courier New', Courier, monospace !important;
+  font-weight: normal;
+  font-size: 20px;
+  opacity: 0.85;
+  text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.4);
+}
+
+.homes-page p {
+  margin-top: 0;
+  line-height: 1.2;
+  font-size: 16px;
+  font-family: "Special Elite", 'Courier New', Courier, monospace !important;
+}
+
+.homesrow-layout {
+  display: flex;
+  align-items: center; /* Centers the circle vertically between the columns */
+  gap: 40px;           /* Adds space around the circle */
+}
+
+.homesrowcolumn {
+  flex: 1;             /* Makes both text columns equal width */
+}
+
 .heading-row {
   display: flex;
   align-items: baseline;
