@@ -183,10 +183,17 @@ body.homes-page {
 }
 
 /* Images (Left Image & Gallery Image) */
-.col-image {
+.homes-image {
   width: 100%;
   height: auto;
-  display: block;          /* Eliminates tiny gap underneath images */
+  display: block;
+  max-width: 250px;        /* Optional: limits the maximum width of the image */
+}
+
+#gallery-img {
+  width: 100%;
+  height: 400px;       /* Adjust this pixel value to match your desired height */
+  object-fit: cover;   /* Fills the box cleanly without stretching or squishing */
 }
 
 /* Right-Column Gallery Wrapper */
