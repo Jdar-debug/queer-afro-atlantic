@@ -193,7 +193,7 @@ body.homes-page {
 
 #gallery-img {
   width: 100%;
-  height: 400px;       /* Adjust this pixel value to match your desired height */
+  height: auto;       /* Adjust this pixel value to match your desired height */
 }
 
 /* Right-Column Gallery Wrapper */
@@ -400,21 +400,23 @@ body.homes-page {
     font-size: 14px;          /* Small enough to fit ~28 lines on screen */
     line-height: 1.2;        /* Tighter vertical spacing between lines */
     text-align: justify;
+    margin-left: 0;               /* Removes desktop left margin */
   }
 
   .three-col-layout {
     flex-direction: row; /* Keeps items flowing horizontally instead of stacking all 3 */
     flex-wrap: wrap;     /* Allows the 3rd column (gallery) to drop down to a new line */
-    gap: 0;
+    gap: 0; 
   }
 
  .column:nth-child(1) {
-  flex: 1 1 calc(60%);
+  flex: 1 1 calc(65%);
+  margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
 }
 
 /* Column 2 (Paragraph): Smaller share (40%) */
 .column:nth-child(2) {
-  flex: 1 1 calc(40%);
+  flex: 1 1 calc(35%);
 }
 
   /* Column 3 (Gallery): Drops below and takes up 100% full width */
