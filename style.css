@@ -84,6 +84,7 @@ a.popup-link figcaption {
   line-height: 0.8; /* Tightens the space between the two lines of text */
 }
 
+/* Main Page HeadingStyles */
 h1 {
     margin-top: 40px;
     margin-left: 100px;
@@ -164,7 +165,7 @@ body.homes-page {
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
 }
 
-/* homesrowcolumn styles */
+/* Homes Page Column styles */
 .three-col-layout {
   display: flex;
   gap: 0;               /* Space between columns (use 0 if you want them touching) */
@@ -177,13 +178,11 @@ body.homes-page {
   min-width: 0;            /* Prevents images from stretching outside their column */
 }
 
-/* Remove default browser margin on the middle paragraph */
 .column p {
   margin: 0;
   margin-left: 0; /* Optional: adds space between the left image and the middle paragraph */
 }
 
-/* Images (Left Image & Gallery Image) */
 .homes-image {
   width: 100%;
   height: auto;
@@ -196,7 +195,6 @@ body.homes-page {
   height: auto;       /* Adjust this pixel value to match your desired height */
 }
 
-/* Right-Column Gallery Wrapper */
 .gallery-box {
   position: relative;      /* Keeps the arrow button anchored inside this column */
   width: 100%;
@@ -247,6 +245,35 @@ body.homes-page {
 }
 
 .image-row1 .homes { 
+  width: 145px;            /* No margin-right needed on the last image */
+  margin-top: 45px;
+}
+
+.image-row2 {
+  display: flex;
+  align-items: flex-start;
+}
+
+.image-row2 img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.image-row2 .daniel { 
+  width: 120px; 
+  margin-left:225px;
+  margin-right: 300px;      /* Space between Image 1 and Image 2 */
+  margin-top: -100px;
+}
+
+.image-row2 .chidinma { 
+  width: 165px; 
+  margin-right: 5px;      /* Space between Image 2 and Image 3 */
+  margin-top: -50px;
+}
+
+.image-row2 .hermella { 
   width: 145px;            /* No margin-right needed on the last image */
   margin-top: 45px;
 }
@@ -314,7 +341,6 @@ body.homes-page {
     padding-top: 55px;  
   }
 
-  /* Overrides your custom desktop widths and margins so all 3 fit on one line */
   .image-row1 .mahlet,
   .image-row1 .sonia,
   .image-row1 .homes {
@@ -338,7 +364,6 @@ body.homes-page {
     margin-right: 0;           /* Resets desktop margin-right if you had one */
   }
 
-  /* Optional: Shrinks caption text slightly so long titles fit cleanly */
   .image-row1 figcaption {
     gap: 0;                     /* Removes extra space between caption and image */
     margin-top: 0;              /* Removes extra space above caption */
@@ -352,6 +377,7 @@ body.homes-page {
     max-width: 30%;
   }
 
+/*notes page styles*/
   body.notes-page {
     padding: 16px;
   }
@@ -384,6 +410,7 @@ body.homes-page {
     margin: 0;
   }
 
+  /* homes page styles */
   body.homes-page {
     padding: 16px;
   }
@@ -420,14 +447,12 @@ body.homes-page {
   padding: 0;
 }
 
-/* Column 2 (Paragraph): Smaller share (40%) */
 .column:nth-child(2) {
   flex: 1 1 calc(50% - 7px); /* Takes up 35% of the row width minus the gap */
   margin: 0;
   padding: 0;
 }
 
-  /* Column 3 (Gallery): Drops below and takes up 100% full width */
   .column:nth-child(3) {
     flex: 1 1 100%;
   }
@@ -445,7 +470,6 @@ body.homes-page {
     margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
   }
 
-  /* Optional: Adjust gallery height so it looks good on smaller phone screens */
   #gallery-img {
     height: auto;
   }
