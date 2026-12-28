@@ -264,13 +264,13 @@ body.homes-page {
   width: 150px; 
   margin-left: 50px;
   margin-right: 300px;      /* Space between Image 1 and Image 2 */
-  margin-top: -100px;
+  margin-top: -150px;
 }
 
 .image-row2 .chidinma { 
   width: 165px; 
-  margin-right: 300px;      /* Space between Image 2 and Image 3 */
-  margin-top: -120px;
+  margin-right: 370px;      /* Space between Image 2 and Image 3 */
+  margin-top: -160px;
 }
 
 .image-row2 .hermella { 
@@ -388,19 +388,19 @@ body.homes-page {
   .image-row2 .daniel { 
     width: 30%; 
     margin-right: 10%;          /* Larger gap between Image 1 and Image 2 */
-    margin-top: 0;          /* Adjusts vertical alignment of Image 1 */
+    margin-top: -10px;          /* Adjusts vertical alignment of Image 1 */
   }
 
   .image-row2 .chidinma { 
     width: 35%; 
     margin-right: 7%;          /* Smaller gap between Image 2 and Image 3 */
-    margin-top: 60px;          /* Adjusts vertical alignment of Image 2 */
+    margin-top: -50px;          /* Adjusts vertical alignment of Image 2 */
   }
 
   .image-row2 .hermella { 
     width: 18%; 
     margin-right: 0;           /* Resets desktop margin-right if you had one */
-    margin-top: 0;          /* Adjusts vertical alignment of Image 3 */
+    margin-top: 5px;          /* Adjusts vertical alignment of Image 3 */
   }
 
   .image-row2 figcaption {
