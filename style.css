@@ -393,7 +393,7 @@ body.homes-page {
   /* Widths + margins must add up to 100% (28 + 4 + 38 + 2 + 28 = 100%) */
   .image-row1 .mahlet { 
     width: 26%; 
-    margin-right: 28%;          /* Larger gap between Image 1 and Image 2 */
+    margin-right: 17%;          /* Larger gap between Image 1 and Image 2 */
   }
 
   .image-row1 .sonia { 
@@ -402,7 +402,7 @@ body.homes-page {
   }
 
   .image-row1 .homes { 
-    width: 19%; 
+    width: 30%; 
     margin-right: 0;           /* Resets desktop margin-right if you had one */
   }
 
