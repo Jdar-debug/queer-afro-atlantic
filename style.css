@@ -261,7 +261,7 @@ body.homes-page {
 }
 
 .image-row2 .daniel { 
-  width: 120px; 
+  width: 100px; 
   margin-left:225px;
   margin-right: 300px;      /* Space between Image 1 and Image 2 */
   margin-top: -100px;
@@ -270,12 +270,12 @@ body.homes-page {
 .image-row2 .chidinma { 
   width: 165px; 
   margin-right: 5px;      /* Space between Image 2 and Image 3 */
-  margin-top: -50px;
+  margin-top: -80px;
 }
 
 .image-row2 .hermella { 
   width: 145px;            /* No margin-right needed on the last image */
-  margin-top: 45px;
+  margin-top: -60px;
 }
 
 .sonia-deets {
@@ -365,6 +365,42 @@ body.homes-page {
   }
 
   .image-row1 figcaption {
+    gap: 0;                     /* Removes extra space between caption and image */
+    margin-top: 0;              /* Removes extra space above caption */
+    font-size: 9.5px;
+    line-height: 0.8;
+  }
+
+  .image-row2 {
+    display: flex;
+    box-sizing: border-box;    /* Ensures padding stays inside the 100% screen width */
+    width: 100%;  
+  }
+
+  .image-row2 .daniel,
+  .image-row2 .chidinma,
+  .image-row2 .hermella {
+    flex: none;                   /* Splits the screen width equally among all 3 images */
+    margin-left: 0;
+  }
+
+  /* Widths + margins must add up to 100% (28 + 4 + 38 + 2 + 28 = 100%) */
+  .image-row2 .daniel { 
+    width: 30%; 
+    margin-right: 10%;          /* Larger gap between Image 1 and Image 2 */
+  }
+
+  .image-row2 .chidinma { 
+    width: 35%; 
+    margin-right: 7%;          /* Smaller gap between Image 2 and Image 3 */
+  }
+
+  .image-row2 .hermella { 
+    width: 18%; 
+    margin-right: 0;           /* Resets desktop margin-right if you had one */
+  }
+
+  .image-row2 figcaption {
     gap: 0;                     /* Removes extra space between caption and image */
     margin-top: 0;              /* Removes extra space above caption */
     font-size: 9.5px;
