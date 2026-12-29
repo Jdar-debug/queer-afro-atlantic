@@ -1,5 +1,5 @@
 body {
-    background-color: #f6f6f6;
+    background-color: #F0EADC;
 }
 
 body {
@@ -111,6 +111,7 @@ body.notes-page {
   font-family: "Times New Roman", Times, serif !important;
   font-weight: normal;
   font-size: 20px;
+  color: white
 }
 
 .notes-page p {
@@ -195,7 +196,7 @@ body.homes-page {
   margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
   font-weight: normal;
-  font-size: 80px;
+  font-size: 200px;
   opacity: 0.85;
   text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.4);
 }
@@ -311,7 +312,7 @@ body.homes-page {
 
 .image-row2 .chidinma { 
   width: 200px; 
-  margin-right: 370px;      /* Space between Image 2 and Image 3 */
+  margin-right: 345px;      /* Space between Image 2 and Image 3 */
   margin-top: -160px;
 }
 

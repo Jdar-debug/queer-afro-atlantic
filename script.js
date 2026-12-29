@@ -58,3 +58,24 @@ if (galleryImg && nextBtn) {
     });
   }
 }
+
+// --- WELCOME NOTICE POPUP (Only runs on the main page) ---
+const welcomeNotice = document.getElementById('noticePopup');
+const welcomeCloseBtn = document.getElementById('closePopup');
+
+if (welcomeNotice && welcomeCloseBtn) {
+  if (!sessionStorage.getItem('noticeShown')) {
+    welcomeNotice.showModal();
+    sessionStorage.setItem('noticeShown', 'true');
+  }
+
+  welcomeCloseBtn.addEventListener('click', () => {
+    welcomeNotice.close();
+  });
+
+  welcomeNotice.addEventListener('click', (e) => {
+    if (e.target === welcomeNotice) {
+      welcomeNotice.close();
+    }
+  });
+}

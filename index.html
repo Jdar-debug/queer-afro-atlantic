@@ -48,10 +48,10 @@
             <div class="image-row1">
                 <figure class="mahlet">
                     <a href="/page-one.html" class="popup-link">
-                        <span class="left-caption">3am:craving</span>
+                        <span class="left-caption">mahlet</span>
                         <img src="works/mahletsong/singlecover.jpg" alt="Description 1">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">melody (/mahlet)</p>
+                            <p style="margin: 0;">melody</p>
                             <p style="margin: 0;">new york</p>
                         </figcaption>
                     </a>
@@ -59,10 +59,10 @@
 
                 <figure class="sonia">
                     <a href="sonia.html" class="popup-link">
-                        <span class="left-caption">yemayá</span>
+                        <span class="left-caption">sonia</span>
                         <img src="works/soniaaudios/videoimage.png" alt="Description 2">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">performance (/sonia)</p>
+                            <p style="margin: 0;">performance</p>
                             <p style="margin: 0;">new york</p>
                         </figcaption>
                     </a>
@@ -70,10 +70,10 @@
                 
                 <figure class="homes">
                     <a href="homesdoc.html" class="popup-link">
-                        <span class="left-caption">home(s)</span>
+                        <span class="left-caption">jeanne d'arc</span>
                         <img src="works/homes/filmflyer.png" alt="Description 3">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">film (/jeanne d'arc)</p>
+                            <p style="margin: 0;">film</p>
                             <p style="margin: 0;">pennsylvania, new york</p>
                         </figcaption>
                     </a>
@@ -84,10 +84,10 @@
             <div class="image-row2">
                 <figure class="daniel">
                     <a href="/page-one.html" class="popup-link">
-                        <span class="left-caption">youphoria</span>
+                        <span class="left-caption">daniel</span>
                         <img src="works/danielthesis/danielthesisimage.jpg" alt="Description 1">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">thesis (/daniel)</p>
+                            <p style="margin: 0;">thesis</p>
                             <p style="margin: 0;">atlanta</p>
                         </figcaption>
                     </a>
@@ -95,10 +95,10 @@
 
                 <figure class="chidinma">
                     <a href="sonia.html" class="popup-link">
-                        <span class="left-caption">embrace</span>
+                        <span class="left-caption">chidinma</span>
                         <img src="works/chidinmaceramic/chidinmaceramicimage.jpg" alt="Description 2">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">ceramic (/chidinma)</p>
+                            <p style="margin: 0;">ceramic</p>
                             <p style="margin: 0;">philadelphia</p>
                         </figcaption>
                     </a>
@@ -106,10 +106,10 @@
                 
                 <figure class="hermella">
                     <a href="homesdoc.html" class="popup-link">
-                        <span class="left-caption">manuscript</span>
+                        <span class="left-caption">hermella</span>
                         <img src="works/hermellathesis/hermellathesisimage.png" alt="Description 3">
                         <figcaption style="text-align: left; margin-top: 0; font-size: 12px;">
-                            <p style="margin: 0;">thesis (/hermella)</p>
+                            <p style="margin: 0;">thesis</p>
                             <p style="margin: 0;">new york</p>
                         </figcaption>
                     </a>
@@ -142,29 +142,16 @@
 
 <dialog id="noticePopup">
   <button class="close-x" id="closePopup" aria-label="Close">&times;</button>
-  <h3 style="margin-top: 0;">hi</h3>
+  <h3 style="margin-top: 0;">welcome to the queer afro-atlantic commons</h3>
+  <p style="margin-top: 0; margin-bottom: 0; line-height: 1.5; font-style: italic;">
+    [created by art practitioner jeanne d'arc koffi]
+  </p>
   <p style="margin-bottom: 0; line-height: 1.5;">
-    *a multidisciplinary platform that seeks to shape public memory around the voices, perspectives, and self-definitions of queer African folks in diasporic movement; in documenting our social lives, rituals, memories, and lifebuilding practices, queer afro-atlantic is intent on enabling collective contemplation of the generative ways queer african individuals construct lives of meaning, care, and community
+    *a multidisciplinary platform that seeks to shape public memory around the voices, perspectives, and self-definitions of queer African folks in diasporic movement; in documenting our social lives, rituals, memories, and lifebuilding practices, queer afro-atlantic is intent on enabling collective contemplation of the generative ways queer african individuals construct lives of meaning, care, and community.
   </p>
 </dialog>
 
-<script>
-  const popup = document.getElementById('noticePopup');
-  const closeBtn = document.getElementById('closePopup');
 
-  // Check if the pop-up has already been shown in this browser session
-  if (!sessionStorage.getItem('noticeShown')) {
-    popup.showModal();
-    sessionStorage.setItem('noticeShown', 'true');
-  }
-
-  // Closes when clicking the 'X' button
-  closeBtn.addEventListener('click', () => popup.close());
-
-  // Closes when clicking outside the pop-up box
-  popup.addEventListener('click', (e) => {
-    if (e.target === popup) popup.close();
-  });
-</script>
+        <script src="script.js"></script>
     </body>
 </html>
