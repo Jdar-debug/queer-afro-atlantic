@@ -91,8 +91,8 @@ h1 {
     font-family: "Lucida Handwriting", cursive;
     font-size: 65px;
     font-weight: 800;
-    color: #171108;
-    text-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+    color: #4a331a;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
 span {
@@ -196,7 +196,7 @@ body.homes-page {
   margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
   font-family: "Special Elite", 'Courier New', Courier, monospace !important;
   font-weight: normal;
-  font-size: 200px;
+  font-size: 150px;
   opacity: 0.85;
   text-shadow: 0 0 0.4px rgba(0, 0, 0, 0.4);
 }
