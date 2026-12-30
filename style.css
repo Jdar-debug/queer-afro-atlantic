@@ -103,6 +103,7 @@ span {
 .header-line {
   border-bottom: 3px dotted #4a331a; /* Thickness, style, and color */
   padding-bottom: 0; /* Space between header text and the line */
+  margin-top: 5x;
   margin-bottom: 40px;  /* Space between the line and the rest of the page */
 }
 
@@ -280,7 +281,8 @@ body.homes-page {
 
 .gallery-img {
   width: 100%;
-  height: auto;       /* Adjust this pixel value to match your desired height */
+  height: 450px;       /* Locks the gallery height so the page never jumps */
+  object-fit: contain;
 }
 
 .gallery-box {
@@ -398,6 +400,13 @@ body.homes-page {
     margin-bottom: 0;
     font-size: 32px;
   }
+
+  .header-line {
+  border-bottom: 3px dotted #4a331a; /* Thickness, style, and color */
+  padding-bottom: 0; /* Space between header text and the line */
+  margin-top: 5x;
+  margin-bottom: 0;  /* Space between the line and the rest of the page */
+}
 
   .heading-row footer {
     padding: 15px 5px 0px 5px; 
@@ -622,7 +631,8 @@ body.homes-page {
   }
 
   .gallery-img {
-    height: auto;
+    height: 450px;       /* Locks the gallery height so the page never jumps */
+    object-fit: contain;
     width: 100%;
   }
 
