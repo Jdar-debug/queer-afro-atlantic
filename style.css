@@ -11,15 +11,20 @@ body {
 }
 
 /* Full-screen iframe layers for the previous and next pages */
+css
 .page-slide-frame {
   position: fixed;
+  top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  right: 0;
+  width: 100%;
+  height: 100%;
   border: none;
+  margin: 0;
+  padding: 0;
   z-index: 9999;
-  background-color: #f6f6f6; /* Match your site's background color so it isn't transparent */
-  pointer-events: none;      /* Prevents iframe from stealing mouse scroll while sliding */
+  background-color: #f4f4f2; /* Matches your off-white page background */
+  pointer-events: none;
   will-change: transform;
 }
 

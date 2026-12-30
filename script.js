@@ -80,7 +80,7 @@ if (welcomeNotice && welcomeCloseBtn) {
 }
 
 // ==========================================
-// 2. SMOOTH IN-BETWEEN SLIDE NAVIGATION
+// 2. 100% MANUAL SCROLL-DRIVEN PAGE SLIDE
 // ==========================================
 const isInsideIframe = window.self !== window.top;
 const prevPageUrl = !isInsideIframe ? document.body.dataset.prevPage : null;
@@ -98,20 +98,20 @@ if (!isInsideIframe && sessionStorage.getItem("scrollToBottom") === "true") {
 if (prevPageUrl || nextPageUrl) {
   let prevFrame = null;
   let nextFrame = null;
-  let pullDistance = 0; // Positive = Page 2 sliding up; Negative = Page 1 sliding down
+  let pullDistance = 0; // Positive = Next page sliding up; Negative = Prev page sliding down
   let isTransitioning = false;
   let canNavigate = false;
 
-  // Brief cooldown on load so leftover trackpad inertia doesn't overshoot
+  // Brief cooldown on load so leftover trackpad momentum from the previous page doesn't keep scrolling
   setTimeout(() => {
     canNavigate = true;
-  }, 500);
+  }, 400);
 
   if (prevPageUrl) {
     prevFrame = document.createElement("iframe");
     prevFrame.src = prevPageUrl;
     prevFrame.className = "page-slide-frame";
-    prevFrame.style.top = "-100vh";
+    prevFrame.style.top = "-100%";
     prevFrame.addEventListener("load", () => {
       try {
         prevFrame.contentWindow.scrollTo(0, prevFrame.contentDocument.documentElement.scrollHeight);
@@ -124,43 +124,34 @@ if (prevPageUrl || nextPageUrl) {
     nextFrame = document.createElement("iframe");
     nextFrame.src = nextPageUrl;
     nextFrame.className = "page-slide-frame";
-    nextFrame.style.top = "100vh";
+    nextFrame.style.top = "100%";
     document.body.appendChild(nextFrame);
   }
 
-  // Updates iframe positions smoothly without snapping back when you pause
   function updateSlidePosition() {
     if (nextFrame) {
       const nextY = pullDistance > 0 ? -pullDistance : 0;
-      nextFrame.style.transition = "transform 0.12s ease-out";
+      nextFrame.style.transition = "none"; // Strictly tied to scroll—no auto glide
       nextFrame.style.transform = `translateY(${nextY}px)`;
     }
     if (prevFrame) {
       const prevY = pullDistance < 0 ? -pullDistance : 0;
-      prevFrame.style.transition = "transform 0.12s ease-out";
+      prevFrame.style.transition = "none";
       prevFrame.style.transform = `translateY(${prevY}px)`;
     }
   }
 
-  // Finishes the remaining 15% glide once you pull a page almost all the way in
-  function commitSlide(direction) {
+  // Only triggers once you have manually scrolled the incoming page all the way to 100%
+  function completeHandoff(direction) {
     if (isTransitioning) return;
     isTransitioning = true;
 
     if (direction === "next" && nextFrame) {
       sessionStorage.removeItem("scrollToBottom");
-      nextFrame.style.transition = "transform 0.35s ease-out";
-      nextFrame.style.transform = "translateY(-100vh)";
-      setTimeout(() => {
-        window.location.href = nextPageUrl;
-      }, 350);
+      window.location.href = nextPageUrl;
     } else if (direction === "prev" && prevFrame) {
       sessionStorage.setItem("scrollToBottom", "true");
-      prevFrame.style.transition = "transform 0.35s ease-out";
-      prevFrame.style.transform = "translateY(100vh)";
-      setTimeout(() => {
-        window.location.href = prevPageUrl;
-      }, 350);
+      window.location.href = prevPageUrl;
     }
   }
 
@@ -170,35 +161,35 @@ if (prevPageUrl || nextPageUrl) {
 
     const atTop = window.scrollY <= 2;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
-    const commitThreshold = window.innerHeight * 0.85; // Must pull 85% across the screen to switch pages
-    const scrollSpeed = 0.35; // Slower, gentler 0.5x pace (increase to 0.7 if you want it slightly faster)
+    const fullScreen = window.innerHeight;
+    const scrollSpeed = 0.7; // Adjust to 1.0 for exact 1:1 pixel speed, or 0.5 for slower
 
-    // 1. If we are currently partway between pages, let the user scroll freely up OR down!
+    // 1. Currently in-between pages: move freely up or down with the wheel
     if (pullDistance > 0 && nextFrame) {
-      event.preventDefault(); // Locks the underlying page in place while sliding between pages
-      pullDistance = Math.max(0, pullDistance + event.deltaY * scrollSpeed);
+      event.preventDefault();
+      pullDistance = Math.min(fullScreen, Math.max(0, pullDistance + event.deltaY * scrollSpeed));
       updateSlidePosition();
-      if (pullDistance >= commitThreshold) commitSlide("next");
+      if (pullDistance >= fullScreen) completeHandoff("next");
     } 
     else if (pullDistance < 0 && prevFrame) {
       event.preventDefault();
-      pullDistance = Math.min(0, pullDistance + event.deltaY * scrollSpeed);
+      pullDistance = Math.max(-fullScreen, Math.min(0, pullDistance + event.deltaY * scrollSpeed));
       updateSlidePosition();
-      if (Math.abs(pullDistance) >= commitThreshold) commitSlide("prev");
+      if (Math.abs(pullDistance) >= fullScreen) completeHandoff("prev");
     }
     // 2. Starting to pull UP the next page from the bottom
     else if (nextFrame && atBottom && event.deltaY > 0) {
       event.preventDefault();
-      pullDistance = event.deltaY * scrollSpeed;
+      pullDistance = Math.min(fullScreen, event.deltaY * scrollSpeed);
       updateSlidePosition();
     }
     // 3. Starting to pull DOWN the previous page from the top
     else if (prevFrame && atTop && event.deltaY < 0) {
       event.preventDefault();
-      pullDistance = event.deltaY * scrollSpeed;
+      pullDistance = Math.max(-fullScreen, event.deltaY * scrollSpeed);
       updateSlidePosition();
     }
-  }, { passive: false }); // Required so event.preventDefault() holds the base page steady
+  }, { passive: false });
 
   // --- MOBILE: TOUCH DRAG ---
   let touchStartY = 0;
@@ -213,28 +204,19 @@ if (prevPageUrl || nextPageUrl) {
     if (!canNavigate || isTransitioning) return;
 
     const currentY = e.touches[0].clientY;
-    const deltaY = (touchStartY - currentY) * 0.75; // Gentle touch drag pace
+    const deltaY = touchStartY - currentY;
     const atTop = window.scrollY <= 2;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
+    const fullScreen = window.innerHeight;
 
     if (initialPull > 0 || (nextFrame && atBottom && deltaY > 0)) {
-      pullDistance = Math.max(0, initialPull + deltaY);
+      pullDistance = Math.min(fullScreen, Math.max(0, initialPull + deltaY));
       updateSlidePosition();
+      if (pullDistance >= fullScreen) completeHandoff("next");
     } else if (initialPull < 0 || (prevFrame && atTop && deltaY < 0)) {
-      pullDistance = Math.min(0, initialPull + deltaY);
+      pullDistance = Math.max(-fullScreen, Math.min(0, initialPull + deltaY));
       updateSlidePosition();
+      if (Math.abs(pullDistance) >= fullScreen) completeHandoff("prev");
     }
-  });
-
-  window.addEventListener("touchend", () => {
-    if (!canNavigate || isTransitioning) return;
-    const commitThreshold = window.innerHeight * 0.85;
-
-    if (pullDistance >= commitThreshold && nextFrame) {
-      commitSlide("next");
-    } else if (pullDistance <= -commitThreshold && prevFrame) {
-      commitSlide("prev");
-    }
-    // Notice there is NO snapBack() here—it stays right where you left it!
   });
 }
