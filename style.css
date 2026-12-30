@@ -97,7 +97,13 @@ h1 {
 
 span {
     font-size: 20px;
-    color: #221a0d;
+    color: #4a331a;
+}
+
+.header-line {
+  border-bottom: 3px double #4a331a; /* Thickness, style, and color */
+  padding-bottom: 15px; /* Space between header text and the line */
+  margin-bottom: 20px;  /* Space between the line and the rest of the page */
 }
 
 /* Notes Page Styles */
@@ -142,6 +148,40 @@ body.notes-page {
   line-height: 1.2;
   font-size: 16px;
   text-align: justify;
+}
+
+/* Mahlet Page Styles */
+body.mahlet-page {
+    background-color: #f6f6f6;
+    padding: 20px 100px;
+}
+
+.mahlet-page h1 {
+  margin: 50px 0 50px 0;    /* Overrides the global h1 margin-left: 100px and margin-top: 40px */
+  font-family: "Garamond", "Georgia" !important;
+  font-weight: normal;
+  color: white
+}
+
+.mahlet-page p {
+  margin-top: 0;
+  line-height: 1.2;
+  font-size: 16px;
+  font-family: "Garamond", "Georgia" !important;
+}
+
+.mahletpage-container1 {
+  display: flex;
+  align-items: center; /* Vertically centers the link next to the video */
+  gap: 24px;           /* Adds space between the video and the link */
+  margin-top: 10px;   /* Moved from your inline video style */
+}
+
+.mahletpage-container2 {
+  display: flex;
+  align-items: center; /* Vertically centers the link next to the video */
+  gap: 24px;           /* Adds space between the video and the link */
+  margin-top: 10px;   /* Moved from your inline video style */
 }
 
 /* Sonia Page Styles */
@@ -233,7 +273,7 @@ body.homes-page {
   margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
 }
 
-#gallery-img {
+.gallery-img {
   width: 100%;
   height: auto;       /* Adjust this pixel value to match your desired height */
 }
@@ -243,7 +283,7 @@ body.homes-page {
   width: 100%;
 }
 
-.next-arrow {
+.next-btn {
   position: absolute;
   top: 0;
   right: 0;
@@ -492,6 +532,30 @@ body.homes-page {
     margin: 0;
   }
 
+  /*mahlet page styles*/
+  body.mahlet-page {
+    padding: 16px;
+  }
+
+  .mhalet-page h1 {
+    margin-top: 40px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 32px;
+    font-size: 20px;
+  }
+
+  .mahletpage-container1 {
+    flex-direction: row;
+    gap: 14px;                /* Tighter gap between rows gives lines more width */
+  }
+
+  .mahlet-page p {
+    font-size: 12px;          /* Small enough to fit ~28 lines on screen */
+    line-height: 1.2;        /* Tighter vertical spacing between lines */
+    text-align: justify;
+  }
+
   /* homes page styles */
   body.homes-page {
     padding: 16px;
@@ -552,8 +616,9 @@ body.homes-page {
     margin-right: 0;      /* Optional: adds space between the left image and the middle paragraph */
   }
 
-  #gallery-img {
+  .gallery-img {
     height: auto;
+    width: 100%;
   }
 
     /* sonia page styles */

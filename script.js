@@ -29,35 +29,34 @@ if (overlay && frame && closeBtn) {
   });
 }
 
-// --- GALLERY CODE (Only runs on pages with the gallery) ---
-const galleryImg = document.getElementById("gallery-img");
-const nextBtn = document.getElementById("next-btn");
+// --- MULTIPLE GALLERIES CODE ---
+const galleries = document.querySelectorAll(".gallery-box");
 
-if (galleryImg && nextBtn) {
-  const images = [
-    "works/homes/screeningimage1.jpg",
-    "works/homes/screeningimage2.jpg"
-  ];
+galleries.forEach((gallery) => {
+  // Find the image and button specifically INSIDE this gallery container
+  const galleryImg = gallery.querySelector(".gallery-img");
+  const nextBtn = gallery.querySelector(".next-btn");
 
-  let currentIndex = 0;
+  if (galleryImg && nextBtn && galleryImg.dataset.images) {
+    const images = galleryImg.dataset.images.split(",").map(item => item.trim());
+    let currentIndex = 0;
 
-  function showNextImage() {
-    currentIndex = (currentIndex + 1) % images.length;
-    galleryImg.src = images[currentIndex];
-  }
+    function showNextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      galleryImg.src = images[currentIndex];
+    }
 
-  // Automatically change image every 3 seconds (3000ms)
-  let slideInterval = setInterval(showNextImage, 3000);
+    // Independent timer for this specific gallery
+    let slideInterval = setInterval(showNextImage, 3000);
 
-  // Optional: Keep the manual click button working and reset the timer on click
-  if (nextBtn) {
+    // Independent click handler for this specific gallery
     nextBtn.addEventListener("click", () => {
       showNextImage();
       clearInterval(slideInterval);
       slideInterval = setInterval(showNextImage, 3000);
     });
   }
-}
+});
 
 // --- WELCOME NOTICE POPUP (Only runs on the main page) ---
 const welcomeNotice = document.getElementById('noticePopup');
