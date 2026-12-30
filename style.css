@@ -11,20 +11,28 @@ body {
 }
 
 /* Full-screen iframe layers for the previous and next pages */
-css
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #f4f4f2; /* Ensures no black background ever peeks through */
+}
+
 .page-slide-frame {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   border: none;
   margin: 0;
   padding: 0;
   z-index: 9999;
-  background-color: #f4f4f2; /* Matches your off-white page background */
+  background-color: #f4f4f2;
   pointer-events: none;
+  overflow: hidden; /* Hides the duplicate scrollbar inside the sliding preview */
   will-change: transform;
 }
 

@@ -129,9 +129,13 @@ if (prevPageUrl || nextPageUrl) {
   }
 
   function updateSlidePosition() {
+    // Moves the current page up/down in sync with the incoming page so they never overlap!
+    document.body.style.transition = "none";
+    document.body.style.transform = `translateY(${-pullDistance}px)`;
+
     if (nextFrame) {
       const nextY = pullDistance > 0 ? -pullDistance : 0;
-      nextFrame.style.transition = "none"; // Strictly tied to scroll—no auto glide
+      nextFrame.style.transition = "none";
       nextFrame.style.transform = `translateY(${nextY}px)`;
     }
     if (prevFrame) {
