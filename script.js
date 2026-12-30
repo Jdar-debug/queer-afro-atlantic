@@ -102,7 +102,6 @@ if (prevPageUrl || nextPageUrl) {
   let isTransitioning = false;
   let canNavigate = false;
 
-  // Brief cooldown on load so leftover trackpad momentum from the previous page doesn't keep scrolling
   setTimeout(() => {
     canNavigate = true;
   }, 400);
@@ -111,7 +110,7 @@ if (prevPageUrl || nextPageUrl) {
     prevFrame = document.createElement("iframe");
     prevFrame.src = prevPageUrl;
     prevFrame.className = "page-slide-frame";
-    prevFrame.style.top = "-100%";
+    prevFrame.style.top = "-100%"; // Starts completely off-screen ABOVE
     prevFrame.addEventListener("load", () => {
       try {
         prevFrame.contentWindow.scrollTo(0, prevFrame.contentDocument.documentElement.scrollHeight);
@@ -124,28 +123,21 @@ if (prevPageUrl || nextPageUrl) {
     nextFrame = document.createElement("iframe");
     nextFrame.src = nextPageUrl;
     nextFrame.className = "page-slide-frame";
-    nextFrame.style.top = "100%";
+    nextFrame.style.top = "100%"; // Starts completely off-screen BELOW
     document.body.appendChild(nextFrame);
   }
 
   function updateSlidePosition() {
-    // Moves the current page up/down in sync with the incoming page so they never overlap!
-    document.body.style.transition = "none";
-    document.body.style.transform = `translateY(${-pullDistance}px)`;
-
     if (nextFrame) {
       const nextY = pullDistance > 0 ? -pullDistance : 0;
-      nextFrame.style.transition = "none";
       nextFrame.style.transform = `translateY(${nextY}px)`;
     }
     if (prevFrame) {
       const prevY = pullDistance < 0 ? -pullDistance : 0;
-      prevFrame.style.transition = "none";
       prevFrame.style.transform = `translateY(${prevY}px)`;
     }
   }
 
-  // Only triggers once you have manually scrolled the incoming page all the way to 100%
   function completeHandoff(direction) {
     if (isTransitioning) return;
     isTransitioning = true;
@@ -159,16 +151,15 @@ if (prevPageUrl || nextPageUrl) {
     }
   }
 
-  // --- DESKTOP: MOUSE WHEEL & TRACKPAD ---
   window.addEventListener("wheel", (event) => {
     if (!canNavigate || isTransitioning) return;
 
     const atTop = window.scrollY <= 2;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
     const fullScreen = window.innerHeight;
-    const scrollSpeed = 0.7; // Adjust to 1.0 for exact 1:1 pixel speed, or 0.5 for slower
+    const scrollSpeed = 0.7;
 
-    // 1. Currently in-between pages: move freely up or down with the wheel
+    // 1. Already between pages -> move freely up or down with wheel
     if (pullDistance > 0 && nextFrame) {
       event.preventDefault();
       pullDistance = Math.min(fullScreen, Math.max(0, pullDistance + event.deltaY * scrollSpeed));
@@ -181,46 +172,17 @@ if (prevPageUrl || nextPageUrl) {
       updateSlidePosition();
       if (Math.abs(pullDistance) >= fullScreen) completeHandoff("prev");
     }
-    // 2. Starting to pull UP the next page from the bottom
+    // 2. At bottom of page scrolling DOWN -> pull next page UP
     else if (nextFrame && atBottom && event.deltaY > 0) {
       event.preventDefault();
       pullDistance = Math.min(fullScreen, event.deltaY * scrollSpeed);
       updateSlidePosition();
     }
-    // 3. Starting to pull DOWN the previous page from the top
+    // 3. At top of page scrolling UP -> pull prev page DOWN
     else if (prevFrame && atTop && event.deltaY < 0) {
       event.preventDefault();
       pullDistance = Math.max(-fullScreen, event.deltaY * scrollSpeed);
       updateSlidePosition();
     }
   }, { passive: false });
-
-  // --- MOBILE: TOUCH DRAG ---
-  let touchStartY = 0;
-  let initialPull = 0;
-
-  window.addEventListener("touchstart", (e) => {
-    touchStartY = e.touches[0].clientY;
-    initialPull = pullDistance;
-  });
-
-  window.addEventListener("touchmove", (e) => {
-    if (!canNavigate || isTransitioning) return;
-
-    const currentY = e.touches[0].clientY;
-    const deltaY = touchStartY - currentY;
-    const atTop = window.scrollY <= 2;
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
-    const fullScreen = window.innerHeight;
-
-    if (initialPull > 0 || (nextFrame && atBottom && deltaY > 0)) {
-      pullDistance = Math.min(fullScreen, Math.max(0, initialPull + deltaY));
-      updateSlidePosition();
-      if (pullDistance >= fullScreen) completeHandoff("next");
-    } else if (initialPull < 0 || (prevFrame && atTop && deltaY < 0)) {
-      pullDistance = Math.max(-fullScreen, Math.min(0, initialPull + deltaY));
-      updateSlidePosition();
-      if (Math.abs(pullDistance) >= fullScreen) completeHandoff("prev");
-    }
-  });
 }

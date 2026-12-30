@@ -11,28 +11,29 @@ body {
 }
 
 /* Full-screen iframe layers for the previous and next pages */
-html, body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
+html {
+  background-color: #f6f6f6;
   overflow-x: hidden;
-  background-color: #f4f4f2; /* Ensures no black background ever peeks through */
 }
 
+body {
+  background-color: #f6f6f6;
+  /* Keep whatever margin/padding your body originally had! */
+}
+
+/* Sliding preview iframe — notice there is NO 'top: 0' here so JS controls top: -100% and 100% */
 .page-slide-frame {
   position: fixed;
-  top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   border: none;
   margin: 0;
   padding: 0;
   z-index: 9999;
-  background-color: #f4f4f2;
+  background-color: #f6f6f6;
   pointer-events: none;
-  overflow: hidden; /* Hides the duplicate scrollbar inside the sliding preview */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.12); /* Subtle shadow so you see the page edge clearly */
   will-change: transform;
 }
 
