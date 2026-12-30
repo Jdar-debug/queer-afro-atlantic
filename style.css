@@ -30,7 +30,8 @@ body {
   padding: 0;
   z-index: 9999;
   background-color: #f6f6f6;
-  pointer-events: none;
+  pointer-events: none !important;
+  transform: translate3d(0, 0, 0);
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
   will-change: transform;
 }

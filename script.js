@@ -111,6 +111,7 @@ if (prevPageUrl || nextPageUrl) {
     prevFrame.src = prevPageUrl;
     prevFrame.className = "page-slide-frame";
     prevFrame.style.top = "-100%"; // Starts completely off-screen ABOVE
+    prevFrame.setAttribute("inert", "");
     prevFrame.addEventListener("load", () => {
       try {
         prevFrame.contentWindow.scrollTo(0, prevFrame.contentDocument.documentElement.scrollHeight);
@@ -124,6 +125,7 @@ if (prevPageUrl || nextPageUrl) {
     nextFrame.src = nextPageUrl;
     nextFrame.className = "page-slide-frame";
     nextFrame.style.top = "100%"; // Starts completely off-screen BELOW
+    nextFrame.setAttribute("inert", "");
     document.body.appendChild(nextFrame);
   }
 
@@ -164,13 +166,13 @@ if (prevPageUrl || nextPageUrl) {
       event.preventDefault();
       pullDistance = Math.min(fullScreen, Math.max(0, pullDistance + event.deltaY * scrollSpeed));
       updateSlidePosition();
-      if (pullDistance >= fullScreen) completeHandoff("next");
+      if (pullDistance >= fullScreen - 1) completeHandoff("next");
     } 
     else if (pullDistance < 0 && prevFrame) {
       event.preventDefault();
       pullDistance = Math.max(-fullScreen, Math.min(0, pullDistance + event.deltaY * scrollSpeed));
       updateSlidePosition();
-      if (Math.abs(pullDistance) >= fullScreen) completeHandoff("prev");
+      if (Math.abs(pullDistance) >= fullScreen - 1) completeHandoff("prev");
     }
     // 2. At bottom of page scrolling DOWN -> pull next page UP
     else if (nextFrame && atBottom && event.deltaY > 0) {
