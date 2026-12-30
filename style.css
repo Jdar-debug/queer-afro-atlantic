@@ -101,9 +101,9 @@ span {
 }
 
 .header-line {
-  border-bottom: 3px double #4a331a; /* Thickness, style, and color */
-  padding-bottom: 15px; /* Space between header text and the line */
-  margin-bottom: 20px;  /* Space between the line and the rest of the page */
+  border-bottom: 3px dotted #4a331a; /* Thickness, style, and color */
+  padding-bottom: 3px; /* Space between header text and the line */
+  margin-bottom: 40px;  /* Space between the line and the rest of the page */
 }
 
 /* Notes Page Styles */
@@ -164,7 +164,7 @@ body.mahlet-page {
 }
 
 .mahlet-page p {
-  margin-top: 0;
+  margin-top: 5px;
   line-height: 1.2;
   font-size: 16px;
   font-family: "Garamond", "Georgia" !important;
@@ -182,6 +182,11 @@ body.mahlet-page {
   align-items: center; /* Vertically centers the link next to the video */
   gap: 24px;           /* Adds space between the video and the link */
   margin-top: 10px;   /* Moved from your inline video style */
+}
+
+.mahletpage-video {
+  width: 100%;
+  height: auto
 }
 
 /* Sonia Page Styles */
@@ -346,13 +351,13 @@ body.homes-page {
 .image-row2 .daniel { 
   width: 150px; 
   margin-left: 50px;
-  margin-right: 300px;      /* Space between Image 1 and Image 2 */
+  margin-right: 250px;      /* Space between Image 1 and Image 2 */
   margin-top: -150px;
 }
 
 .image-row2 .chidinma { 
-  width: 200px; 
-  margin-right: 345px;      /* Space between Image 2 and Image 3 */
+  width: 250px; 
+  margin-right: 350px;      /* Space between Image 2 and Image 3 */
   margin-top: -160px;
 }
 
