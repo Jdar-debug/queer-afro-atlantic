@@ -124,7 +124,6 @@ if (prevPageUrl || nextPageUrl) {
     prevFrame.src = prevPageUrl;
     prevFrame.className = "page-slide-frame";
     prevFrame.style.top = "-100%"; // Starts completely off-screen ABOVE
-    prevFrame.setAttribute("inert", "");
     prevFrame.addEventListener("load", () => {
       try {
         prevFrame.contentWindow.scrollTo(0, prevFrame.contentDocument.documentElement.scrollHeight);
@@ -138,7 +137,6 @@ if (prevPageUrl || nextPageUrl) {
     nextFrame.src = nextPageUrl;
     nextFrame.className = "page-slide-frame";
     nextFrame.style.top = "100%"; // Starts completely off-screen BELOW
-    nextFrame.setAttribute("inert", "");
     document.body.appendChild(nextFrame);
   }
 
