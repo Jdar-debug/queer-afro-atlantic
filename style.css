@@ -10,6 +10,19 @@ body {
   margin: 0;
 }
 
+/* Full-screen iframe layers for the previous and next pages */
+.page-slide-frame {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  z-index: 9999;
+  background-color: #f6f6f6; /* Match your site's background color so it isn't transparent */
+  pointer-events: none;      /* Prevents iframe from stealing mouse scroll while sliding */
+  will-change: transform;
+}
+
 main {
   flex: 1;
 }
