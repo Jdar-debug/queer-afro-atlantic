@@ -102,7 +102,7 @@ span {
 
 .header-line {
   border-bottom: 3px dotted #4a331a; /* Thickness, style, and color */
-  padding-bottom: 3px; /* Space between header text and the line */
+  padding-bottom: 0; /* Space between header text and the line */
   margin-bottom: 40px;  /* Space between the line and the rest of the page */
 }
 
@@ -356,8 +356,8 @@ body.homes-page {
 }
 
 .image-row2 .chidinma { 
-  width: 250px; 
-  margin-right: 350px;      /* Space between Image 2 and Image 3 */
+  width: 175px; 
+  margin-right: 450px;      /* Space between Image 2 and Image 3 */
   margin-top: -160px;
 }
 
