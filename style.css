@@ -1,16 +1,8 @@
-body {
-    background-color: #f6f6f6;
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0;
-}
-
-/* Full-screen iframe layers for the previous and next pages */
 html {
   background-color: #f6f6f6;
   overflow-x: hidden;
@@ -18,10 +10,14 @@ html {
 
 body {
   background-color: #f6f6f6;
-  /* Keep whatever margin/padding your body originally had! */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
 }
 
-/* Sliding preview iframe — notice there is NO 'top: 0' here so JS controls top: -100% and 100% */
+/* Sliding preview iframe */
 .page-slide-frame {
   position: fixed;
   left: 0;
@@ -33,7 +29,7 @@ body {
   z-index: 9999;
   background-color: #f6f6f6;
   pointer-events: none;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.12); /* Subtle shadow so you see the page edge clearly */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
   will-change: transform;
 }
 
