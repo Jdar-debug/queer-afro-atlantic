@@ -86,6 +86,19 @@ const isInsideIframe = window.self !== window.top;
 const prevPageUrl = !isInsideIframe ? document.body.dataset.prevPage : null;
 const nextPageUrl = !isInsideIframe ? document.body.dataset.nextPage : null;
 
+if (isInsideIframe) {
+  window.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    window.parent.dispatchEvent(new WheelEvent("wheel", {
+      deltaY: event.deltaY,
+      deltaX: event.deltaX,
+      deltaMode: event.deltaMode,
+      bubbles: true,
+      cancelable: true
+    }));
+  }, { passive: false });
+}
+
 // Open at the bottom if we just slid backward from the next page
 if (!isInsideIframe && sessionStorage.getItem("scrollToBottom") === "true") {
   sessionStorage.removeItem("scrollToBottom");
