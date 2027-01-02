@@ -97,6 +97,19 @@ if (isInsideIframe) {
       cancelable: true
     }));
   }, { passive: false });
+
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+      window.parent.postMessage({ type: "iframeTouchStart", y: e.touches[0].clientY }, "*");
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 1) {
+      e.preventDefault();
+      window.parent.postMessage({ type: "iframeTouchMove", y: e.touches[0].clientY }, "*");
+    }
+  }, { passive: false });
 }
 
 // Open at the bottom if we just slid backward from the next page
@@ -198,4 +211,52 @@ if (prevPageUrl || nextPageUrl) {
       updateSlidePosition();
     }
   }, { passive: false });
+
+  let touchStartY = 0;
+
+  window.addEventListener("touchstart", (event) => {
+    if (event.touches.length === 1) {
+      touchStartY = event.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (event) => {
+    if (!canNavigate || isTransitioning || event.touches.length !== 1) return;
+
+    const currentY = event.touches[0].clientY;
+    // Invert deltaY so swiping UP (finger moves up) behaves like scrolling DOWN
+    const deltaY = touchStartY - currentY;
+    touchStartY = currentY;
+
+    const atTop = window.scrollY <= 2;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const fullScreen = window.innerHeight;
+
+    // 1. Already between pages -> move 1:1 with finger
+    if (pullDistance > 0 && nextFrame) {
+      event.preventDefault();
+      pullDistance = Math.min(fullScreen, Math.max(0, pullDistance + deltaY));
+      updateSlidePosition();
+      if (pullDistance >= fullScreen - 1) completeHandoff("next");
+    } else if (pullDistance < 0 && prevFrame) {
+      event.preventDefault();
+      pullDistance = Math.max(-fullScreen, Math.min(0, pullDistance + deltaY));
+      updateSlidePosition();
+      if (Math.abs(pullDistance) >= fullScreen - 1) completeHandoff("prev");
+    }
+    // 2. At bottom of page swiping UP -> pull next page UP
+    else if (nextFrame && atBottom && deltaY > 0) {
+      event.preventDefault();
+      pullDistance = Math.min(fullScreen, deltaY);
+      updateSlidePosition();
+    }
+    // 3. At top of page swiping DOWN -> pull prev page DOWN
+    else if (prevFrame && atTop && deltaY < 0) {
+      event.preventDefault();
+      pullDistance = Math.max(-fullScreen, deltaY);
+      updateSlidePosition();
+    }
+  }, { passive: false });
+
+
 }
